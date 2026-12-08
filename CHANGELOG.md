@@ -3,6 +3,11 @@
 Jede Version steht hier in einfachen Worten. Die App zeigt den Abschnitt ihrer Version unter „Was ist neu?“.
 Versionsnummern: Die mittlere Zahl steigt bei neuen Funktionen, die letzte bei Fehlerbehebungen.
 
+## 0.20.1 – 08.12.2026
+
+- Die App bittet den Browser jetzt, ihre Daten dauerhaft zu behalten. Vorher durfte Chrome sie löschen, und dann waren PIN, Dropbox-Verbindung und KI-Schlüssel weg.
+- Darf der Browser die Daten trotzdem löschen, steht im Eltern-Bereich ein Hinweis.
+
 ## 0.20.0 – 07.11.2026
 
 - Neue Kachel „➗ Mathe“: das Einmaleins, Reihe für Reihe (mal und geteilt). Wähle den Mix für heute oder eine Reihe.

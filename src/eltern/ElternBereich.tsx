@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { IST_VORSCHAU } from '../basis/kanal.ts';
 import { Seite } from '../basis/Seite.tsx';
+import { speicherSchutz, type SpeicherSchutz } from '../basis/speicherSchutz.ts';
 import { Version } from '../basis/Version.tsx';
 import { VERSION_TEXT } from '../basis/version.ts';
 import { tagVon } from '../belohnung/logik.ts';
@@ -157,6 +158,7 @@ function Uebersicht({ oeffne }: { oeffne: (b: Bereich) => void }) {
   const sync = useSync();
   const kiSchluessel = useKiSchluesselDa();
   const kopie = useKopieStand();
+  const schutz = useSpeicherSchutz();
   const istEltern = geraet?.rolle === 'eltern';
   const dran = lektionen.filter((l) => statusVon(l) === 'aktiv').length;
   const heute = tagVon(new Date().toISOString());
@@ -176,6 +178,13 @@ function Uebersicht({ oeffne }: { oeffne: (b: Bereich) => void }) {
       <p className="eltern-geraet">
         Dieses Gerät gehört <strong>{istEltern ? 'den Eltern' : 'dem Kind'}</strong>
       </p>
+      {schutz === 'unsicher' && (
+        <p className="eltern-speicher-warnung" role="note">
+          ⚠️ Der Browser darf die Daten dieser App auf diesem Gerät löschen (dann sind PIN,
+          Dropbox-Verbindung und KI-Schlüssel weg). Öffne MiApp am besten immer über das App-Symbol
+          auf dem Startbildschirm und lösche keine Websitedaten von blechdepp1.github.io.
+        </p>
+      )}
 
       {offen + noten + neueRueckmeldungen > 0 && (
         <Gruppe titel="Zu erledigen">
@@ -322,6 +331,18 @@ function Uebersicht({ oeffne }: { oeffne: (b: Bereich) => void }) {
       </Gruppe>
     </div>
   );
+}
+
+function useSpeicherSchutz(): SpeicherSchutz | undefined {
+  const [schutz, setSchutz] = useState<SpeicherSchutz>();
+  useEffect(() => {
+    let aktiv = true;
+    void speicherSchutz().then((s) => aktiv && setSchutz(s));
+    return () => {
+      aktiv = false;
+    };
+  }, []);
+  return schutz;
 }
 
 function useKiSchluesselDa(): boolean | undefined {

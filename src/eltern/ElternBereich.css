@@ -10,6 +10,13 @@
   color: var(--farbe-text-leise);
 }
 
+.eltern-speicher-warnung {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 6px solid var(--farbe-belohnung);
+  background: var(--farbe-hintergrund);
+}
+
 .eltern-gruppe {
   display: grid;
   gap: 0.4rem;
